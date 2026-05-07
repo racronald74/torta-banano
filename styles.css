@@ -1,0 +1,275 @@
+/* VARIABLES DE COLOR:
+   Aqui guardamos los colores principales de la pagina.
+   Asi es mas facil cambiarlos despues. */
+:root {
+  --color-fondo: #fff8ed;
+  --color-texto: #2b1c10;
+  --color-principal: #d88a1d;
+  --color-secundario: #6f4e37;
+  --color-tarjeta: #ffffff;
+}
+
+/* RESETEO BASICO:
+   Quitamos margenes por defecto y hacemos que los tamaños sean mas faciles de controlar. */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+/* ESTILOS GENERALES DEL BODY:
+   Aqui definimos la fuente, el color de fondo y el color del texto. */
+body {
+  font-family: 'Poppins', sans-serif;
+  background-color: var(--color-fondo);
+  color: var(--color-texto);
+  line-height: 1.6;
+}
+
+/* LAS IMAGENES:
+   Hacemos que no se salgan de su contenedor. */
+img {
+  max-width: 100%;
+  display: block;
+}
+
+/* ENLACES:
+   Quitamos el subrayado por defecto. */
+a {
+  text-decoration: none;
+  color: inherit;
+}
+
+/* HEADER:
+   Es la parte superior de la pagina.
+   Le damos fondo, espacio interno y centramos el texto. */
+header {
+  background-color: var(--color-principal);
+  color: white;
+  text-align: center;
+  padding: 40px 20px;
+}
+
+/* TITULO PRINCIPAL DEL HEADER */
+header h1 {
+  font-size: 2.5rem;
+  margin-bottom: 10px;
+}
+
+/* TEXTO DEBAJO DEL TITULO */
+header p {
+  font-size: 1.1rem;
+}
+
+/* BOTON DE TEMA:
+   Boton que usaremos para activar el modo oscuro con JavaScript. */
+#boton-tema {
+  margin-top: 20px;
+  background-color: white;
+  color: var(--color-secundario);
+  border: none;
+  padding: 10px 18px;
+  border-radius: 20px;
+  font-family: inherit;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+/* EFECTO AL PASAR EL MOUSE SOBRE EL BOTON */
+#boton-tema:hover {
+  background-color: #fff1d6;
+}
+
+/* MAIN:
+   Contenedor principal de la pagina.
+   Le damos un ancho maximo para que el contenido no quede demasiado estirado. */
+main {
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 30px 20px;
+}
+
+/* SECCIONES:
+   Cada section representa una parte de la receta.
+   Las convertimos en tarjetas sencillas. */
+section {
+  background-color: var(--color-tarjeta);
+  margin-bottom: 30px;
+  padding: 25px;
+  border-radius: 12px;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+}
+
+/* TITULOS DE LAS SECCIONES */
+section h2 {
+  color: var(--color-secundario);
+  margin-bottom: 15px;
+  font-size: 1.8rem;
+}
+
+/* PARRAFOS DENTRO DE LAS SECCIONES */
+section p {
+  margin-bottom: 15px;
+}
+
+/* IMAGENES DENTRO DE LAS SECCIONES */
+section img {
+  width: 100%;
+  max-height: 350px;
+  object-fit: cover;
+  border-radius: 10px;
+  margin-bottom: 15px;
+}
+
+/* LISTAS:
+   Agregamos espacio a las listas para que se lean mejor. */
+ul,
+ol {
+  margin-left: 25px;
+  margin-bottom: 10px;
+}
+
+/* ELEMENTOS DE LAS LISTAS */
+li {
+  margin-bottom: 8px;
+}
+
+/* TABLA DE CONTENIDOS:
+   Esta seccion funciona como menu interno de la receta. */
+#tabla-contenidos {
+  background-color: #fff1d6;
+}
+
+/* ENLACES DENTRO DE LA TABLA DE CONTENIDOS */
+#tabla-contenidos a {
+  color: var(--color-secundario);
+  font-weight: 600;
+}
+
+/* EFECTO CUANDO PASAMOS EL MOUSE SOBRE LOS ENLACES */
+#tabla-contenidos a:hover {
+  color: var(--color-principal);
+  text-decoration: underline;
+}
+
+/* BOTON:
+   Esta clase convierte un enlace normal en un boton visual. */
+.boton {
+  display: inline-block;
+  background-color: var(--color-principal);
+  color: white;
+  padding: 12px 20px;
+  border-radius: 25px;
+  font-weight: 600;
+  transition: background-color 0.3s ease;
+}
+
+/* EFECTO DEL BOTON AL PASAR EL MOUSE */
+.boton:hover {
+  background-color: var(--color-secundario);
+}
+
+/* RESPONSIVE:
+   Estos estilos se aplican cuando la pantalla mide 768px o menos.
+   Es decir, principalmente en celulares y tablets pequenas. */
+@media (max-width: 768px) {
+
+  /* Reducimos el espacio del header en pantallas pequenas */
+  header {
+    padding: 30px 15px;
+  }
+
+  /* Bajamos el tamaño del titulo principal */
+  header h1 {
+    font-size: 2rem;
+  }
+
+  /* Reducimos el espacio general del contenido */
+  main {
+    padding: 20px 15px;
+  }
+
+  /* Las tarjetas tienen menos espacio interno en movil */
+  section {
+    padding: 20px;
+  }
+
+  /* Bajamos un poco el tamaño de los titulos */
+  section h2 {
+    font-size: 1.5rem;
+  }
+
+  /* Las imagenes quedan un poco mas bajas en celular */
+  section img {
+    max-height: 250px;
+  }
+
+  /* El boton ocupa todo el ancho para que sea facil tocarlo */
+  .boton {
+    width: 100%;
+    text-align: center;
+  }
+}
+
+/* MODO OSCURO:
+   Estos colores se aplican cuando el body tiene la clase oscuro. */
+body.oscuro {
+  --color-fondo: #17110c;
+  --color-texto: #fff6e6;
+  --color-principal: #f1b24f;
+  --color-secundario: #ffd47c;
+  --color-tarjeta: #211811;
+}
+
+/* Ajustamos la tabla de contenidos en modo oscuro */
+body.oscuro #tabla-contenidos {
+  background-color: #2d2117;
+}
+
+/* Ajustamos el boton del tema en modo oscuro */
+body.oscuro #boton-tema {
+  background-color: #2d2117;
+  color: #fff6e6;
+  border: 1px solid #5a4634;
+}
+
+/* MEJORAS VISUALES:
+   Pequenos detalles para que la pagina se vea mas moderna. */
+
+/* Suaviza el desplazamiento cuando usamos enlaces con # */
+html {
+  scroll-behavior: smooth;
+}
+
+/* Agrega una transicion suave cuando cambian los colores */
+body,
+section,
+header,
+footer,
+#tabla-contenidos,
+#boton-tema {
+  transition: background-color 0.3s ease, color 0.3s ease;
+}
+
+/* Mejora la apariencia del footer */
+footer {
+  text-align: center;
+  padding: 25px 20px;
+  background-color: var(--color-secundario);
+  color: white;
+}
+
+/* Enlace dentro del footer */
+footer a {
+  display: inline-block;
+  margin-top: 10px;
+  color: white;
+  font-weight: 600;
+  text-decoration: underline;
+}
+
+/* Pequeño efecto en las tarjetas */
+section:hover {
+  transform: translateY(-3px);
+  transition: transform 0.3s ease, background-color 0.3s ease;
+}
